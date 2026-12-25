@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מחשבון לידים והצעת מחיר אינטראקטיבי | דמו להטמעה בקמפיינים</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Heebo", Arial, sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 280px);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .top-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 10px 16px; margin-bottom: 18px;
+      font-size: 0.88rem;
+    }
+    .top-bar a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+    .top-bar a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block; background: rgba(59, 130, 246, 0.22); color: #bfdbfe;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    header p { color: var(--muted); max-width: 660px; margin: 0 auto; font-size: 0.98rem; }
+    .demo-switcher {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 22px;
+    }
+    .niche-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+      padding: 8px 14px; border-radius: 999px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      transition: all .18s ease;
+    }
+    .niche-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+    .grid {
+      display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; align-items: start;
+    }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .section-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .step-pill {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--primary-soft); color: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.82rem; font-weight: 800;
+    }
+    .field { margin-bottom: 18px; }
+    .field label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; }
+    .field .val { color: var(--primary); font-weight: 800; }
+    input[type="range"] {
+      width: 100%; accent-color: var(--primary); height: 7px; cursor: pointer;
+    }
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .tier-grid { grid-template-columns: 1fr; } }
+    .tier {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 11px 10px; cursor: pointer;
+      text-align: center; transition: all .15s ease; background: #fff;
+    }
+    .tier.active { border-color: var(--primary); background: var(--primary-soft); }
+    .tier strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+    .tier span { font-size: 0.78rem; color: var(--muted); }
+    .addons { display: grid; gap: 8px; }
+    .addon {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer;
+      font-size: 0.9rem; transition: background .15s;
+    }
+    .addon:hover { background: #f8fafc; }
+    .addon input { width: 17px; height: 17px; accent-color: var(--primary); }
+    .addon-left { display: flex; align-items: center; gap: 9px; font-weight: 500; }
+    .addon-price { color: var(--muted); font-size: 0.84rem; font-weight: 600; }
+    .summary-card { position: sticky; top: 16px; }
+    .price-box {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff; border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 16px;
+    }
+    .price-box .lbl { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 4px; }
+    .price-box .range { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .price-box .sub { font-size: 0.82rem; color: #93c5fd; margin-top: 6px; }
+    .breakdown {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;
+      background: #f8fafc; font-size: 0.86rem;
+    }
+    .breakdown-row { display: flex; justify-content: space-between; padding: 4px 0; color: var(--muted); }
+    .breakdown-row.total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 8px; color: var(--ink); font-weight: 700; }
+    .lead-form { display: grid; gap: 10px; }
+    .lead-form input {
+      width: 100%; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 0.94rem; font-family: inherit;
+    }
+    .lead-form input:focus { outline: none; border-color: var(--primary); }
+    .btn {
+      width: 100%; border: none; border-radius: 11px; padding: 13px 16px; font-size: 0.98rem;
+      font-weight: 700; cursor: pointer; transition: transform .12s ease, background .15s;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-wa { background: var(--accent); color: #fff; margin-top: 8px; }
+    .btn-wa:hover { background: #047857; }
+    .success-box {
+      display: none; margin-top: 12px; background: var(--accent-soft); border: 1px solid #a7f3d0;
+      color: #065f46; border-radius: 12px; padding: 13px; font-size: 0.88rem;
+    }
+    .agency-note {
+      margin-top: 22px; background: #fff; border: 1px dashed #93c5fd; border-radius: 14px;
+      padding: 16px 18px; font-size: 0.88rem; color: var(--muted);
+    }
+    .agency-note strong { color: var(--ink); }
+    .payload-preview {
+      margin-top: 10px; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem;
+      direction: ltr; text-align: left; overflow-x: auto; display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div><span class="badge">דמו אינטראקטיבי להטמעה</span> &nbsp;מחשבון לידים במקום טופס ״צור קשר״ משעמם</div>
+      <a href="he.html">← חזרה לעמוד השותפים</a>
+    </div>
+
+    <header>
+      <h1 id="pageTitle">מחשבון הערכת מחיר מיידית ללקוח</h1>
+      <p id="pageSub">במקום שגולש מקמפיין גוגל/פייסבוק ינטוש טופס רגיל — הוא מקבל טווח מחיר תוך 15 שניות, והסוכנות/הלקוח מקבלים ליד ממוקד עם כל הנתונים כבר מסודרים.</p>
+    </header>
+
+    <div class="demo-switcher" aria-label="בחירת תחום הדגמה">
+      <button class="niche-btn active" data-niche="renovation">שיפוצים / פרגולות</button>
+      <button class="niche-btn" data-niche="clinic">קליניקת אסתטיקה / שיניים</button>
+      <button class="niche-btn" data-niche="finance">ייעוץ משכנתאות / מימון</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-title"><span class="step-pill">1</span> הגדרת היקף העבודה</div>
+        <div class="field">
+          <label><span id="sliderLabel">שטח העבודה (במ״ר)</span> <span class="val" id="sliderVal">35 מ״ר</span></label>
+          <input type="range" id="sizeSlider" min="10" max="150" step="5" value="35" />
+        </div>
+
+        <div class="section-title"><span class="step-pill">2</span> <span id="tierHeading">רמת חומרים / מסלול</span></div>
+        <div class="field">
+          <div class="tier-grid" id="tierGrid"></div>
+        </div>
+
+        <div class="section-title"><span class="step-pill">3</span> תוספות אופציונליות</div>
+        <div class="addons" id="addonsList"></div>
+      </div>
+
+      <div class="card summary-card">
+        <div class="price-box">
+          <div class="lbl">הערכת מחיר משוערת</div>
+          <div class="range" id="priceRange">₪19,800 – ₪23,400</div>
+          <div class="sub" id="priceHint">הערכה ראשונית — המחיר הסופי נקבע בשיחה קצרה</div>
+        </div>
+
+        <div class="breakdown" id="breakdownBox"></div>
+
+        <form class="lead-form" id="leadForm">
+          <input type="text" id="leadName" placeholder="שם מלא" required />
+          <input type="tel" id="leadPhone" placeholder="טלפון נייד (למשל 052-0000000)" required />
+          <button type="submit" class="btn btn-primary">קבלת פירוט ההצעה + בדיקת זמינות</button>
+        </form>
+        <button type="button" class="btn btn-wa" id="waPreviewBtn">שליחת הפירוט ישירות לוואטסאפ העסק</button>
+
+        <div class="success-box" id="successBox"></div>
+        <pre class="payload-preview" id="payloadPreview"></pre>
+      </div>
+    </div>
+
+    <div class="agency-note">
+      <strong>למנהלי קמפיינים וסוכנויות:</strong> המחשבון נבנה כקובץ קל ומהיר (ציון מובייל 95+), מוטמע ב-<code>iframe</code> או כדף נחיתה עצמאי תוך 48 שעות, ושולח כל ליד אוטומטית ב-Webhook ל-Make / Zapier / CRM / Google Sheets + אירוע המרה מובנה לפיקסל של Meta ו-Google Ads.
+    </div>
+  </div>
+
+  <script>
+    const NICHES = {
+      renovation: {
+        title: "מחשבון הצעת מחיר — פרגולות ושיפוץ חוץ",
+        sub: "דוגמה להטמעה בקמפיין חיפוש בגוגל או פייסבוק: הגולש בוחר מידות ורמת גימור ומקבל הערכה מיידית.",
+        sliderLabel: "שטח משוער (במ״ר)",
+        unit: "מ״ר",
+        min: 10, max: 120, step: 5, def: 35,
+        tierHeading: "סוג מערכת / חומר",
+        tiers: [
+          { id: "std", name: "אלומיניום קלאסי", desc: "עמיד ללא תחזוקה", rate: 620 },
+          { id: "pro", name: "הצללה מתכווננת", desc: "תריסים מסתובבים", rate: 890 },
+          { id: "lux", name: "חשמלית מלאה", desc: "מנוע סומפי + תאורה", rate: 1250 }
+        ],
+        addons: [
+          { id: "a1", name: "תאורת לד שקועה מובנית", price: 1800 },
+          { id: "a2", name: "סגירת חורף / זיפ חשמלי", price: 4200 },
+          { id: "a3", name: "פינוי פרגולה ישנה והכנת תשתית", price: 1500 }
+        ]
+      },
+      clinic: {
+        title: "מחשבון התאמה ועלות — קליניקת אסתטיקה / שיניים",
+        sub: "מסנן לידים לא רלוונטיים מראש: המטופל בוחר מספר אזורים/שיניים ומסלול לפני השארת פרטים.",
+        sliderLabel: "מספר אזורים / יחידות טיפול",
+        unit: "יחידות",
+        min: 1, max: 12, step: 1, def: 4,
+        tierHeading: "מסלול טיפול",
+        tiers: [
+          { id: "std", name: "טיפול ממוקד", desc: "פגישה אחת", rate: 1150 },
+          { id: "pro", name: "סדרת שיקום", desc: "ליווי מלא + ביקורת", rate: 1650 },
+          { id: "lux", name: "VIP פרימיום", desc: "חומרים מתקדמים + אחריות", rate: 2300 }
+        ],
+        addons: [
+          { id: "a1", name: "צילום / הדמיה דיגיטלית לפני תחילה", price: 450 },
+          { id: "a2", name: "ערכת טיפול משלימה לבית", price: 380 },
+          { id: "a3", name: "תור אקספרס מהיום למחר", price: 300 }
+        ]
+      },
+      finance: {
+        title: "מחשבון חיסכון והחזר — ייעוץ משכנתאות / מימון",
+        sub: "לוכד לידים חמים בפיננסים: הגולש מזין גובה הלוואה ורואה הערכת חיסכון חודשי ושנתי מיידית.",
+        sliderLabel: "גובה המשכנתא / הלוואה (באלפי ₪)",
+        unit: "אלף ₪",
+        min: 300, max: 2500, step: 50, def: 1100,
+        tierHeading: "מטרת הייעוץ",
+        tiers: [
+          { id: "std", name: "מחזור משכנתא", desc: "הוזלת ריביות קיימות", rate: 48 },
+          { id: "pro", name: "משכנתא חדשה", desc: "מכרז בין כל הבנקים", rate: 62 },
+          { id: "lux", name: "איחוד הלוואות", desc: "הורדת החזר חודשי", rate: 75 }
+        ],
+        addons: [
+          { id: "a1", name: "בדיקת תיק ביטוחי משכנתא להוזלה", price: 3500 },
+          { id: "a2", name: "ליווי מלא מול שמאי ועו״ד", price: 4500 },
+          { id: "a3", name: "בדיקת זכאות להחזר מס שבח/רכישה", price: 2500 }
+        ]
+      }
+    };
+
+    let currentNicheKey = "renovation";
+    let selectedTierIndex = 1;
+    let selectedAddons = new Set(["a1"]);
+
+    const slider = document.getElementById("sizeSlider");
+    const sliderVal = document.getElementById("sliderVal");
+    const sliderLabel = document.getElementById("sliderLabel");
+    const tierHeading = document.getElementById("tierHeading");
+    const tierGrid = document.getElementById("tierGrid");
+    const addonsList = document.getElementById("addonsList");
+    const priceRange = document.getElementById("priceRange");
+    const priceHint = document.getElementById("priceHint");
+    const breakdownBox = document.getElementById("breakdownBox");
+    const successBox = document.getElementById("successBox");
+    const payloadPreview = document.getElementById("payloadPreview");
+
+    function fmt(n) {
+      return "₪" + Math.round(n).toLocaleString("he-IL");
+    }
+
+    function renderNiche() {
+      const cfg = NICHES[currentNicheKey];
+      document.getElementById("pageTitle").textContent = cfg.title;
+      document.getElementById("pageSub").textContent = cfg.sub;
+      sliderLabel.textContent = cfg.sliderLabel;
+      tierHeading.textContent = cfg.tierHeading;
+
+      slider.min = cfg.min;
+      slider.max = cfg.max;
+      slider.step = cfg.step;
+      slider.value = cfg.def;
+      selectedTierIndex = 1;
+      selectedAddons = new Set([cfg.addons[0].id]);
+
+      tierGrid.innerHTML = cfg.tiers.map((t, idx) => `
+        <button type="button" class="tier ${idx === selectedTierIndex ? "active" : ""}" data-idx="${idx}">
+          <strong>${t.name}</strong>
+          <span>${t.desc}</span>
+        </button>
+      `).join("");
+
+      tierGrid.querySelectorAll(".tier").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedTierIndex = Number(btn.dataset.idx);
+          tierGrid.querySelectorAll(".tier").forEach((b, i) => b.classList.toggle("active", i === selectedTierIndex));
+          recalc();
+        });
+      });
+
+      addonsList.innerHTML = cfg.addons.map(a => `
+        <label class="addon">
+          <span class="addon-left">
+            <input type="checkbox" value="${a.id}" ${selectedAddons.has(a.id) ? "checked" : ""} />
+            <span>${a.name}</span>
+          </span>
+          <span class="addon-price">+${fmt(a.price)}</span>
+        </label>
+      `).join("");
+
+      addonsList.querySelectorAll("input").forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedAddons.add(cb.value);
+          else selectedAddons.delete(cb.value);
+          recalc();
+        });
+      });
+
+      successBox.style.display = "none";
+      payloadPreview.style.display = "none";
+      recalc();
+    }
+
+    function getCalculation() {
+      const cfg = NICHES[currentNicheKey];
+      const qty = Number(slider.value);
+      const tier = cfg.tiers[selectedTierIndex];
+      const base = qty * tier.rate;
+      const addons = cfg.addons.filter(a => selectedAddons.has(a.id));
+      const addonsTotal = addons.reduce((s, a) => s + a.price, 0);
+      const mid = base + addonsTotal;
+      const low = Math.round((mid * 0.92) / 100) * 100;
+      const high = Math.round((mid * 1.1) / 100) * 100;
+      return { cfg, qty, tier, base, addons, addonsTotal, low, high };
+    }
+
+    function recalc() {
+      const c = getCalculation();
+      sliderVal.textContent = `${c.qty.toLocaleString("he-IL")} ${c.cfg.unit}`;
+      if (currentNicheKey === "finance") {
+        priceRange.textContent = `חיסכון משוער: ${fmt(c.low)} – ${fmt(c.high)}`;
+        priceHint.textContent = "הערכת חיסכון מצטבר לאורך חיי ההלוואה";
+      } else {
+        priceRange.textContent = `${fmt(c.low)} – ${fmt(c.high)}`;
+        priceHint.textContent = "הערכה ראשונית — כולל התאמה למובייל ושליחה ישירה ל-CRM";
+      }
+
+      const rows = [
+        `<div class="breakdown-row"><span>${c.tier.name} (${c.qty} ${c.cfg.unit})</span><span>${fmt(c.base)}</span></div>`
+      ];
+      c.addons.forEach(a => {
+        rows.push(`<div class="breakdown-row"><span>+ ${a.name}</span><span>${fmt(a.price)}</span></div>`);
+      });
+      rows.push(`<div class="breakdown-row total"><span>טווח הערכה</span><span>${fmt(c.low)} – ${fmt(c.high)}</span></div>`);
+      breakdownBox.innerHTML = rows.join("");
+    }
+
+    slider.addEventListener("input", recalc);
+
+    document.querySelectorAll(".niche-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentNicheKey = btn.dataset.niche;
+        document.querySelectorAll(".niche-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderNiche();
+      });
+    });
+
+    document.getElementById("leadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("leadName").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim();
+      const c = getCalculation();
+      const payload = {
+        lead_name: name,
+        lead_phone: phone,
+        niche: currentNicheKey,
+        selection: `${c.tier.name} (${c.qty} ${c.cfg.unit})`,
+        addons: c.addons.map(a => a.name),
+        estimated_range_ils: `${c.low}-${c.high}`,
+        pixel_event: "Lead_Qualified_Calculator",
+        timestamp: new Date().toISOString()
+      };
+      successBox.innerHTML = `<strong>הליד נקלט בהצלחה (הדגמה):</strong> תודה ${name}! בסביבת אמת הליד נשלח מיד ל-Webhook/CRM של הלקוח ומדליק אירוע המרה בגוגל/פייסבוק.`;
+      successBox.style.display = "block";
+      payloadPreview.textContent = "// Webhook JSON שנשלח אוטומטית ל-Make / CRM / Sheets:\n" + JSON.stringify(payload, null, 2);
+      payloadPreview.style.display = "block";
+    });
+
+    document.getElementById("waPreviewBtn").addEventListener("click", () => {
+      const c = getCalculation();
+      const msg = `היי, חישבתי במחשבון: ${c.tier.name} (${c.qty} ${c.cfg.unit})` +
+        (c.addons.length ? ` + ${c.addons.map(a => a.name).join(", ")}` : "") +
+        `. הערכה שיצאה: ${fmt(c.low)}–${fmt(c.high)}. אשמח לפרטים!`;
+      successBox.innerHTML = `<strong>תצוגה מקדימה של הודעת הוואטסאפ שתיפתח ללקוח:</strong><br/>"${msg}"`;
+      successBox.style.display = "block";
+      payloadPreview.style.display = "none";
+    });
+
+    renderNiche();
+  </script>
+</body>
+</html>

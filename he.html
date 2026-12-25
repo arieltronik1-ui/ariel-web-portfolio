@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אריאל | שותף פיתוח מהיר לסוכנויות שיווק ומעצבים (White-Label)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #059669;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Heebo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 46px 18px 54px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .pill {
+      display: inline-block; background: rgba(147, 197, 253, 0.18); color: #bfdbfe;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      padding: 5px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(1.7rem, 3.8vw, 2.55rem); font-weight: 800; line-height: 1.25; margin-bottom: 14px; }
+    .hero p { color: #cbd5e1; font-size: 1.04rem; max-width: 660px; margin: 0 auto 22px; }
+    .hero-points {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px;
+      font-size: 0.9rem; color: #e2e8f0; margin-bottom: 24px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 700; border-radius: 11px;
+      padding: 12px 22px; font-size: 0.96rem; transition: transform .15s, background .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #3b82f6; color: #fff; }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .container { max-width: 980px; margin: 0 auto; padding: 36px 16px 56px; }
+    h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 22px; font-size: 0.96rem; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 36px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    .card.featured { border: 2px solid var(--primary); }
+    .tag {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 3px 10px;
+      border-radius: 999px; margin-bottom: 10px; width: fit-content;
+      background: #eff6ff; color: var(--primary);
+    }
+    .tag.green { background: #ecfdf5; color: var(--accent); }
+    .card h3 { font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { font-size: 0.91rem; color: var(--muted); margin-bottom: 16px; }
+    .card a.open-btn {
+      display: block; text-align: center; text-decoration: none; font-weight: 700;
+      padding: 10px 14px; border-radius: 10px; background: #0f172a; color: #fff; font-size: 0.9rem;
+    }
+    .card.featured a.open-btn { background: var(--primary); }
+    .card a.open-btn:hover { opacity: 0.92; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 36px; }
+    .why {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .why strong { display: block; margin-bottom: 4px; font-size: 0.98rem; }
+    .why span { font-size: 0.88rem; color: var(--muted); }
+    .cta-box {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; text-align: center; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .cta-box h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .cta-box p { color: var(--muted); margin-bottom: 16px; font-size: 0.95rem; }
+    footer { text-align: center; color: #64748b; font-size: 0.84rem; margin-top: 28px; }
+    footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="pill">זרוע פיתוח מהירה לסוכנויות שיווק, מנהלי קמפיינים ומעצבים</div>
+      <h1>דפי נחיתה מהירים ומחשבוני לידים ללקוחות שלכם — תוך 48 שעות</h1>
+      <p>אתם מביאים את האסטרטגיה, העיצוב והקמפיינים — אני בונה מאחורי הקלעים (White-Label) דפי נחיתה נקיים, מחשבוני הצעות מחיר אינטראקטיביים וכלים חכמים שמשפרים המרות ומחוברים ישר לפיקסל ולוואטסאפ/CRM.</p>
+      <div class="hero-points">
+        <span>✓ אספקה מהירה ב-48 שעות</span>
+        <span>✓ מחיר שותף קבוע מראש</span>
+        <span>✓ קוד נקי ומהיר (מובייל 95+)</span>
+        <span>✓ חיבור לפיקסל, Make ו-Sheets</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="lead-calc-he.html">נסו מחשבון לידים חי בעברית ←</a>
+        <a class="btn btn-ghost" href="mailto:arielbiztools@gmail.com?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20%D7%93%D7%A4%D7%99%20%D7%A0%D7%97%D7%99%D7%AA%D7%94">שליחת מייל לשיתוף פעולה</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2>דוגמאות חיות שאפשר להתנסות בהן עכשיו</h2>
+    <p class="sub">כל הכלים כאן רצים בלייב בדפדפן — בלי הרשמה ובלי סיסמאות.</p>
+
+    <div class="cards">
+      <article class="card featured">
+        <div>
+          <span class="tag green">מומלץ לקמפיינים (PPC)</span>
+          <h3>מחשבון לידים אינטראקטיבי להטמעה</h3>
+          <p>מדגים איך הופכים גולש מקמפיין גוגל/פייסבוק לליד חם ומסונן (עם 3 תחומים לדוגמה: שיפוצים, קליניקות ומשכנתאות) + שליחת Webhook מוכן ל-Make/CRM.</p>
+        </div>
+        <a class="open-btn" href="lead-calc-he.html">פתיחת המחשבון החי ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">Landing Page מהיר</span>
+          <h3>דף נחיתה מודרני וממיר (תבנית SaaS / שירות)</h3>
+          <p>בנייה בקוד נקי בלי תוספים כבדים — נטען בשבריר שנייה בנייד, כולל מחירון חודשי/שנתי, שאלות נפוצות וטופס לידים. מותאם להמרת עיצובים מ-Figma/קובץ גרפי.</p>
+        </div>
+        <a class="open-btn" href="landing-page.html">צפייה בדמו החי ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">מחשבון ROI / B2B</span>
+          <h3>מחשבון החזר השקעה (ROI) אינטראקטיבי</h3>
+          <p>כלי שממחיש ללקוח קצה כמה כסף/שעות הוא חוסך — מושלם לעמודי מכירה של סוכנויות, יועצים עסקיים, פיננסים וחברות B2B.</p>
+        </div>
+        <a class="open-btn" href="roi-calculator.html">צפייה בדמו החי ←</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">כלים פנימיים ודוחות</span>
+          <h3>מיני-CRM + הפקת דוחות ו-PDF</h3>
+          <p>דשבורדים קלים למעקב לידים, חיבור ל-Google Sheets והפקת מסמכי PDF נקיים בלחיצה — פתרון מהיר ללקוחות שלא צריכים מערכת ענקית.</p>
+        </div>
+        <a class="open-btn" href="service-crm.html">צפייה בדמו החי ←</a>
+      </article>
+    </div>
+
+    <h2>איך עובדים יחד (בלי כאב ראש)?</h2>
+    <p class="sub">מתאים לסוכנויות שיווק, מנהלי קמפיינים עצמאיים ומעצבים גרפיים שרוצים למסור ללקוח מוצר שלם.</p>
+
+    <div class="why-grid">
+      <div class="why">
+        <strong>1. אתם שולחים בריף / עיצוב</strong>
+        <span>קובץ Figma, תמונה, או פשוט טקסטים ומיתוג של הלקוח + לאן הלידים צריכים לזרום.</span>
+      </div>
+      <div class="why">
+        <strong>2. דמו חי לבדיקה תוך 48 שעות</strong>
+        <span>מקבלים לינק פעיל לבדיקה בנייד ובדסקטופ — מעירים תיקונים ודיוקים עד שזה מושלם.</span>
+      </div>
+      <div class="why">
+        <strong>3. 100% White-Label</strong>
+        <span>אני עובד בשקט מאחורי הקלעים מולכם — הלקוח נשאר שלכם, עם הקרדיט והרווח שלכם.</span>
+      </div>
+      <div class="why">
+        <strong>4. מחיר שותף קבוע מראש</strong>
+        <span>בלי הפתעות ובלי חיוב לפי שעות מרוחות — יודעים בדיוק כמה נשאר לכם בכיס מראש.</span>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h3>יש לכם פרויקט או קמפיין שנתקע בלי דף נחיתה / מחשבון?</h3>
+      <p>אפשר לנסות על פרויקט קטן אחד במחיר היכרות לשותפים — ולראות בעיניים את המהירות והאיכות.</p>
+      <a class="btn btn-primary" href="mailto:arielbiztools@gmail.com?subject=%D7%94%D7%99%D7%99%20%D7%90%D7%A8%D7%99%D7%90%D7%9C%20-%20%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94">דברו איתי במייל ←</a>
+    </div>
+
+    <footer>
+      אריאל · פיתוח אתרים, דפי נחיתה וכלים אינטראקטיביים · <a href="index.html">English Portfolio</a>
+    </footer>
+  </main>
+</body>
+</html>
