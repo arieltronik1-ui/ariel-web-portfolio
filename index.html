@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ariel — Interactive Web Tools, Calculators & Business Apps Portfolio</title>
+  <meta name="description" content="Live interactive portfolio featuring B2B ROI calculators, embeddable home-services quote calculators, cloud-ready CRM pipelines, and high-converting landing pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #0b1120; color: #f8fafc; }
+    .card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 20px 40px -15px rgba(14, 165, 233, 0.25);
+    }
+    .glow {
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.18), transparent 62%);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen glow">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <!-- Header -->
+    <header class="text-center max-w-2xl mx-auto mb-12 space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold tracking-wide">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        LIVE INTERACTIVE PORTFOLIO
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+        Custom Web Tools, Calculators &amp; Business Apps
+      </h1>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+        Fast, lightweight, zero-bloat web applications built to convert leads, automate manual spreadsheet workflows, and work smoothly on desktop and mobile. Click any project below to test it live.
+      </p>
+      <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs font-medium text-slate-300">
+        <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700">HTML5 / Tailwind CSS</span>
+        <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700">JavaScript / React</span>
+        <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700">Embeddable Calculators</span>
+        <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700">Firebase &amp; Automation</span>
+        <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-slate-700">Print / PDF Reports</span>
+      </div>
+    </header>
+
+    <!-- Portfolio Grid -->
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Project 1 -->
+      <a href="./roi-calculator.html" class="card rounded-2xl p-6 flex flex-col justify-between group">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold">B2B SaaS Calculator</span>
+            <span class="text-slate-400 text-xs group-hover:text-sky-300 transition">Open Live App &rarr;</span>
+          </div>
+          <h2 class="text-xl font-bold text-white group-hover:text-sky-300 transition">
+            Workflow Automation ROI &amp; Savings Calculator
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Interactive B2B ROI calculator designed for SaaS and agency websites. Features real-time sliders, visual cost-vs-savings comparison chart, payback period estimation, and a 1-click printable executive PDF report.
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-700/60 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-400">
+          <span class="px-2 py-0.5 rounded bg-slate-800">Interactive Sliders</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800">Dynamic Charting</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800">PDF Executive Summary</span>
+        </div>
+      </a>
+
+      <!-- Project 2 -->
+      <a href="./quote-calculator.html" class="card rounded-2xl p-6 flex flex-col justify-between group">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 text-xs font-bold">Lead-Gen Estimator</span>
+            <span class="text-slate-400 text-xs group-hover:text-sky-300 transition">Open Live App &rarr;</span>
+          </div>
+          <h2 class="text-xl font-bold text-white group-hover:text-sky-300 transition">
+            Home Remodeling &amp; Roofing Instant Quote Widget
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Embeddable instant pricing estimator for WordPress, Webflow, or Shopify service sites. Calculates area-based estimates with material tiers, optional add-ons, itemized breakdown, and instant lead capture.
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-700/60 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-400">
+          <span class="px-2 py-0.5 rounded bg-slate-800">Embeddable Widget</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800">Tiered Pricing Logic</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800">Lead Capture Ready</span>
+        </div>
+      </a>
+
+      <!-- Project 3 -->
+      <a href="./service-crm.html" class="card rounded-2xl p-6 flex flex-col justify-between group">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-300 border border-sky-500/30 text-xs font-bold">Internal Web App</span>
+            <span class="text-slate-400 text-xs group-hover:text-sky-300 transition">Open Live App &rarr;</span>
+          </div>
+          <h2 class="text-xl font-bold text-white group-hover:text-sky-300 transition">
+            Field Service CRM, Pipeline &amp; Invoice Generator
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Replaces messy Excel spreadsheets with a clean mobile-first job tracker. Includes live KPI counters, overdue follow-up alerts, status filtering, 1-click printable PDF invoices, and CSV data export.
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-700/60 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-400">
+          <span class="px-2 py-0.5 rounded bg-slate-800">Pipeline Tracker</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800">Printable PDF Invoice</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800">CSV Export</span>
+        </div>
+      </a>
+
+      <!-- Project 4 -->
+      <a href="./landing-page.html" class="card rounded-2xl p-6 flex flex-col justify-between group">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-violet-500/15 text-violet-300 border border-violet-500/30 text-xs font-bold">Responsive UI / Landing</span>
+            <span class="text-slate-400 text-xs group-hover:text-sky-300 transition">Open Live App &rarr;</span>
+          </div>
+          <h2 class="text-xl font-bold text-white group-hover:text-sky-300 transition">
+            PulseFlow — Modern SaaS Product Landing Page
+          </h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            High-converting responsive SaaS landing page with clean typography, interactive monthly/annual pricing switcher, feature showcase, FAQ accordion, and an interactive demo-request modal.
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-700/60 flex flex-wrap gap-1.5 text-[11px] font-semibold text-slate-400">
+          <span class="px-2 py-0.5 rounded bg-slate-800">Mobile-First Design</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800">Interactive Pricing</span>
+          <span class="px-2 py-0.5 rounded bg-slate-800">Ultra-Fast Load</span>
+        </div>
+      </a>
+    </main>
+
+    <footer class="mt-14 pt-6 border-t border-slate-800 text-center text-xs text-slate-400">
+      All demos run 100% live in your browser with interactive state, responsive layouts, and clean semantic code.
+    </footer>
+  </div>
+</body>
+</html>

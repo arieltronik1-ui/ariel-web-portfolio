@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FieldFlow — Lightweight Service CRM & PDF Invoice App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    .modal-bg { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(3px); }
+    @media print {
+      body * { visibility: hidden !important; }
+      #invoicePrint, #invoicePrint * { visibility: visible !important; }
+      #invoicePrint {
+        position: fixed !important; inset: 0 !important; width: 100% !important;
+        padding: 28px !important; background: #fff !important; border: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen py-6 px-4">
+  <div class="max-w-5xl mx-auto space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="./index.html" class="text-xs font-semibold text-slate-500 hover:text-sky-600">&larr; Back to Portfolio</a>
+      <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold">Internal Web App • Spreadsheet Replacement</span>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">FieldFlow Service CRM</h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Track leads, overdue quotes, active jobs, printable PDF invoices &amp; CSV exports in one clean browser app.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="exportCSV()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700">Export CSV</button>
+        <button onclick="openAddModal()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-xs font-bold text-white shadow-sm">+ New Client Job</button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-semibold text-slate-500">Open Pipeline</div>
+        <div id="kpiPipeline" class="text-2xl font-extrabold text-slate-900 mt-1">$0</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-semibold text-rose-600">Overdue Follow-Up</div>
+        <div id="kpiOverdue" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-semibold text-amber-600">Jobs Scheduled</div>
+        <div id="kpiScheduled" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="text-xs font-semibold text-emerald-600">Completed Revenue</div>
+        <div id="kpiRevenue" class="text-2xl font-extrabold text-emerald-600 mt-1">$0</div>
+      </div>
+    </div>
+
+    <!-- Filters & Search -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="setFilter('all')" id="f_all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white">All</button>
+        <button onclick="setFilter('quoted')" id="f_quoted" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">Quoted</button>
+        <button onclick="setFilter('scheduled')" id="f_scheduled" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">Scheduled</button>
+        <button onclick="setFilter('completed')" id="f_completed" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">Completed</button>
+      </div>
+      <input id="searchBox" type="search" oninput="render()" placeholder="Search client, service, or city..." class="w-full sm:w-64 rounded-xl border border-slate-200 px-3 py-1.5 text-sm focus:outline-none focus:border-sky-500" />
+    </div>
+
+    <!-- Job Cards -->
+    <div id="jobsGrid" class="space-y-3"></div>
+  </div>
+
+  <!-- ADD JOB MODAL -->
+  <div id="addModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4">
+    <form onsubmit="saveJob(event)" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Add New Client Job</h3>
+        <button type="button" onclick="closeAddModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <input id="jClient" required type="text" placeholder="Client Name" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+      <input id="jService" required type="text" placeholder="Service / Project Scope" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+      <div class="grid grid-cols-2 gap-2">
+        <input id="jCity" required type="text" placeholder="City" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        <input id="jAmount" required type="number" min="0" step="50" placeholder="Amount ($)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+      </div>
+      <select id="jStatus" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm bg-white">
+        <option value="quoted">Quoted (Awaiting Approval)</option>
+        <option value="scheduled">Scheduled</option>
+        <option value="completed">Completed</option>
+      </select>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Cancel</button>
+        <button type="submit" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-xs font-bold text-white">Save Job</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- PRINTABLE PDF INVOICE MODAL -->
+  <div id="invModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between no-print">
+        <h3 class="text-base font-extrabold text-slate-900">Printable Invoice / Work Summary</h3>
+        <button onclick="closeInv()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <div id="invoicePrint" class="border border-slate-200 rounded-xl p-6 space-y-4 text-sm">
+        <div class="flex justify-between items-start border-b border-slate-200 pb-4">
+          <div>
+            <div class="text-lg font-extrabold text-slate-900">FieldFlow Pro Services LLC</div>
+            <div class="text-xs text-slate-500">Austin, TX • billing@fieldflow.example</div>
+          </div>
+          <div class="text-right">
+            <div id="invNumber" class="text-xs font-extrabold px-2.5 py-1 rounded bg-slate-900 text-white">INV-1042</div>
+            <div id="invDate" class="text-xs text-slate-500 mt-1"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div><span class="text-slate-500 block">Billed To</span><strong id="invClient" class="text-slate-900 text-sm"></strong></div>
+          <div><span class="text-slate-500 block">Service Location</span><strong id="invCity" class="text-slate-900 text-sm"></strong></div>
+        </div>
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex justify-between items-center">
+          <div>
+            <div class="text-xs text-slate-500">Description of Work</div>
+            <div id="invService" class="font-bold text-slate-900 mt-0.5"></div>
+          </div>
+          <div id="invAmount" class="text-xl font-extrabold text-slate-900"></div>
+        </div>
+        <div class="text-xs text-slate-500 pt-2">Thank you for your business. Workmanship warranty: 24 months from completion date.</div>
+      </div>
+      <div class="flex justify-end gap-2 no-print">
+        <button onclick="closeInv()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">Close</button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'fieldflow_crm_portfolio_v1';
+    function daysAgo(n) { return new Date(Date.now() - n * 86400000).toISOString().slice(0, 10); }
+    const SEED = [
+      { id: 1041, client: 'Hannah Morales', service: '200A Main Electrical Panel Upgrade + EV Charger', city: 'Austin, TX', amount: 4250, status: 'quoted', date: daysAgo(5) },
+      { id: 1042, client: 'Oakridge Dental Clinic', service: 'Commercial HVAC Quarterly Maintenance Contract', city: 'Round Rock, TX', amount: 2800, status: 'scheduled', date: daysAgo(2) },
+      { id: 1043, client: 'Marcus Vance', service: 'Standing Seam Metal Roof Repair & Flashing', city: 'Cedar Park, TX', amount: 3600, status: 'completed', date: daysAgo(8) },
+      { id: 1044, client: 'Elena Rostova', service: 'Backyard Deck Restoration & Staining (420 sq.ft.)', city: 'Austin, TX', amount: 2400, status: 'quoted', date: daysAgo(1) }
+    ];
+
+    let jobs = loadJobs();
+    let filter = 'all';
+
+    function loadJobs() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SEED));
+    }
+    function persist() { try { localStorage.setItem(KEY, JSON.stringify(jobs)); } catch (e) {} }
+    function ageDays(iso) { return Math.max(0, Math.floor((Date.now() - new Date(iso + 'T08:00:00').getTime()) / 86400000)); }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function fmt(n) { return '$' + Number(n || 0).toLocaleString('en-US'); }
+
+    function setFilter(f) {
+      filter = f;
+      ['all', 'quoted', 'scheduled', 'completed'].forEach(k => {
+        document.getElementById('f_' + k).className = k === f
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+      render();
+    }
+
+    function moveStatus(id, next) {
+      const j = jobs.find(x => x.id === id);
+      if (!j) return;
+      j.status = next;
+      persist();
+      render();
+    }
+
+    function removeJob(id) {
+      jobs = jobs.filter(x => x.id !== id);
+      persist();
+      render();
+    }
+
+    function openAddModal() { document.getElementById('addModal').classList.remove('hidden'); }
+    function closeAddModal() { document.getElementById('addModal').classList.add('hidden'); }
+
+    function saveJob(e) {
+      e.preventDefault();
+      jobs.unshift({
+        id: Math.floor(1050 + Math.random() * 8900),
+        client: document.getElementById('jClient').value.trim(),
+        service: document.getElementById('jService').value.trim(),
+        city: document.getElementById('jCity').value.trim(),
+        amount: Number(document.getElementById('jAmount').value || 0),
+        status: document.getElementById('jStatus').value,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      persist();
+      e.target.reset();
+      closeAddModal();
+      render();
+    }
+
+    function openInv(id) {
+      const j = jobs.find(x => x.id === id);
+      if (!j) return;
+      document.getElementById('invNumber').textContent = 'INV-' + j.id;
+      document.getElementById('invDate').textContent = 'Date: ' + j.date;
+      document.getElementById('invClient').textContent = j.client;
+      document.getElementById('invCity').textContent = j.city;
+      document.getElementById('invService').textContent = j.service;
+      document.getElementById('invAmount').textContent = fmt(j.amount);
+      document.getElementById('invModal').classList.remove('hidden');
+    }
+    function closeInv() { document.getElementById('invModal').classList.add('hidden'); }
+
+    function exportCSV() {
+      const rows = [['ID', 'Client', 'Service', 'City', 'Amount', 'Status', 'Date'], ...jobs.map(j => [j.id, j.client, j.service, j.city, j.amount, j.status, j.date])];
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'fieldflow-jobs.csv';
+      a.click();
+    }
+
+    function render() {
+      const openVal = jobs.filter(j => j.status !== 'completed').reduce((s, j) => s + j.amount, 0);
+      const overdue = jobs.filter(j => j.status === 'quoted' && ageDays(j.date) >= 3).length;
+      const sched = jobs.filter(j => j.status === 'scheduled').length;
+      const rev = jobs.filter(j => j.status === 'completed').reduce((s, j) => s + j.amount, 0);
+
+      document.getElementById('kpiPipeline').textContent = fmt(openVal);
+      document.getElementById('kpiOverdue').textContent = overdue;
+      document.getElementById('kpiScheduled').textContent = sched;
+      document.getElementById('kpiRevenue').textContent = fmt(rev);
+
+      const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+      const list = jobs.filter(j => (filter === 'all' || j.status === filter) && (!q || [j.client, j.service, j.city].join(' ').toLowerCase().includes(q)));
+
+      const grid = document.getElementById('jobsGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-400">No matching client jobs found.</div>';
+        return;
+      }
+      grid.innerHTML = list.map(j => {
+        const age = ageDays(j.date);
+        const isOverdue = j.status === 'quoted' && age >= 3;
+        const badge = isOverdue
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">Follow Up Now (${age}d)</span>`
+          : j.status === 'quoted'
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-700">Quoted</span>'
+            : j.status === 'scheduled'
+              ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700">Scheduled</span>'
+              : '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">Completed ✓</span>';
+
+        return `
+          <div class="bg-white rounded-2xl border ${isOverdue ? 'border-rose-300' : 'border-slate-200'} p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-slate-900">${esc(j.client)}</span>
+                ${badge}
+              </div>
+              <div class="text-sm text-slate-700">${esc(j.service)}</div>
+              <div class="text-xs text-slate-400">${esc(j.city)} • Created ${esc(j.date)} • #${j.id}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="text-lg font-extrabold text-slate-900 mr-2">${fmt(j.amount)}</div>
+              ${j.status === 'quoted' ? `<button onclick="moveStatus(${j.id},'scheduled')" class="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">Schedule</button>` : ''}
+              ${j.status !== 'completed' ? `<button onclick="moveStatus(${j.id},'completed')" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">Mark Done</button>` : ''}
+              <button onclick="openInv(${j.id})" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">PDF Invoice</button>
+              <button onclick="removeJob(${j.id})" class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-rose-600 text-xs font-bold">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>

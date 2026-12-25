@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseFlow — Modern SaaS Product Landing Page</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; color: #0f172a; background: #ffffff; }
+    .hero-grad { background: radial-gradient(circle at 50% -10%, #e0e7ff 0%, #ffffff 62%); }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Top Portfolio Bar -->
+  <div class="bg-slate-900 text-slate-300 text-xs py-2 px-4 flex items-center justify-between">
+    <a href="./index.html" class="font-semibold text-white hover:text-indigo-300">&larr; Back to Portfolio</a>
+    <span>Responsive SaaS Landing Page Demo</span>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2 font-extrabold text-lg text-slate-900">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm">P</span>
+        PulseFlow
+      </div>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#features" class="hover:text-slate-900">Features</a>
+        <a href="#pricing" class="hover:text-slate-900">Pricing</a>
+        <a href="#faq" class="hover:text-slate-900">FAQ</a>
+      </div>
+      <button onclick="openDemoModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+        Book Live Demo
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-grad pt-16 pb-20 px-4">
+    <div class="max-w-4xl mx-auto text-center space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold">
+        New: Automated Slack &amp; HubSpot Sync
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
+        Turn scattered client ops into one <span class="text-indigo-600">predictable pipeline</span>
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        PulseFlow replaces messy spreadsheets and manual follow-ups with automated onboarding, instant client portals, and real-time margin tracking — built for modern service agencies.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button onclick="openDemoModal()" class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+          Start 14-Day Free Trial &rarr;
+        </button>
+        <a href="#pricing" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold text-sm transition">
+          View Transparent Pricing
+        </a>
+      </div>
+      <div class="pt-6 flex flex-wrap justify-center gap-8 text-xs font-semibold text-slate-400">
+        <span>Trusted by 420+ boutique agencies</span>
+        <span>•</span>
+        <span>Setup in under 10 minutes</span>
+        <span>•</span>
+        <span>No credit card required</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-16 px-4 border-t border-slate-100">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Everything your ops team needs — nothing it doesn't</h2>
+        <p class="text-sm text-slate-500 mt-2">Designed to save 8+ hours per account manager every single week.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-slate-200 p-6 space-y-2.5 hover:border-indigo-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-lg">01</div>
+          <h3 class="font-bold text-lg text-slate-900">Instant Client Portals</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Share one clean link where clients approve scopes, upload assets, and see live milestone progress without another login.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 space-y-2.5 hover:border-indigo-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-extrabold text-lg">02</div>
+          <h3 class="font-bold text-lg text-slate-900">Automated Follow-Up Nudges</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Proposals sitting unopened for 72 hours automatically surface with pre-drafted follow-up messages so deals never go cold.</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 p-6 space-y-2.5 hover:border-indigo-300 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-extrabold text-lg">03</div>
+          <h3 class="font-bold text-lg text-slate-900">Real-Time Margin Alerts</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Compare quoted scope vs. tracked hours automatically and spot scope creep weeks before it eats your project profit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Pricing -->
+  <section id="pricing" class="py-16 px-4 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center space-y-4 mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Simple, transparent pricing</h2>
+        <div class="inline-flex items-center p-1 rounded-xl bg-white border border-slate-200 shadow-sm">
+          <button id="billMonthly" onclick="setBilling('monthly')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Monthly</button>
+          <button id="billAnnual" onclick="setBilling('annual')" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600">Annual (Save 20%)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-sm font-bold text-slate-500">Starter</div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="pStarter" class="text-4xl font-extrabold text-slate-900">$39</span>
+              <span class="text-xs text-slate-500">/mo</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li>✓ Up to 3 team seats</li>
+              <li>✓ 25 active client portals</li>
+              <li>✓ Automated follow-up alerts</li>
+            </ul>
+          </div>
+          <button onclick="openDemoModal()" class="mt-6 w-full py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 font-bold text-sm">Get Started</button>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-2xl border-2 border-indigo-500 p-6 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-bold text-indigo-300">Growth</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-bold">Most Popular</span>
+            </div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="pGrowth" class="text-4xl font-extrabold">$89</span>
+              <span class="text-xs text-slate-400">/mo</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-300">
+              <li>✓ Up to 15 team seats</li>
+              <li>✓ Unlimited client portals</li>
+              <li>✓ Slack, HubSpot &amp; Stripe sync</li>
+              <li>✓ Custom domain &amp; white-label</li>
+            </ul>
+          </div>
+          <button onclick="openDemoModal()" class="mt-6 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-bold text-sm text-white">Start Free Trial</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-sm font-bold text-slate-500">Scale</div>
+            <div class="mt-2 flex items-baseline gap-1">
+              <span id="pScale" class="text-4xl font-extrabold text-slate-900">$199</span>
+              <span class="text-xs text-slate-500">/mo</span>
+            </div>
+            <ul class="mt-5 space-y-2.5 text-sm text-slate-600">
+              <li>✓ Unlimited team seats</li>
+              <li>✓ Dedicated onboarding engineer</li>
+              <li>✓ Custom API &amp; webhooks</li>
+            </ul>
+          </div>
+          <button onclick="openDemoModal()" class="mt-6 w-full py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 font-bold text-sm">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 px-4 border-t border-slate-100">
+    <div class="max-w-3xl mx-auto space-y-3">
+      <h2 class="text-2xl font-extrabold text-slate-900 text-center mb-6">Frequently Asked Questions</h2>
+      <details class="rounded-xl border border-slate-200 p-4 open:bg-slate-50">
+        <summary class="font-bold text-sm cursor-pointer">How quickly can our team migrate from spreadsheets?</summary>
+        <p class="text-sm text-slate-600 mt-2">Import any CSV or Google Sheet in under 2 minutes — PulseFlow automatically maps client names, statuses, and renewal dates.</p>
+      </details>
+      <details class="rounded-xl border border-slate-200 p-4 open:bg-slate-50">
+        <summary class="font-bold text-sm cursor-pointer">Do my clients need to create an account to view their portal?</summary>
+        <p class="text-sm text-slate-600 mt-2">No. Every client gets a secure magic link that opens cleanly on desktop or mobile with zero friction.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Demo Request Modal -->
+  <div id="demoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <form onsubmit="submitDemo(event)" class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">Book a 15-Min Walkthrough</h3>
+        <button type="button" onclick="closeDemoModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <input id="dName" required type="text" placeholder="Your Name" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
+      <input id="dEmail" required type="email" placeholder="Work Email" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
+      <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Request Demo &rarr;</button>
+      <div id="dSuccess" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-semibold text-emerald-800"></div>
+    </form>
+  </div>
+
+  <footer class="py-8 text-center text-xs text-slate-400 border-t border-slate-100">
+    PulseFlow Demo Landing Page • Built with clean semantic HTML, Tailwind CSS &amp; vanilla JS
+  </footer>
+
+  <script>
+    function setBilling(mode) {
+      const annual = mode === 'annual';
+      document.getElementById('billMonthly').className = !annual ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+      document.getElementById('billAnnual').className = annual ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+      document.getElementById('pStarter').textContent = annual ? '$31' : '$39';
+      document.getElementById('pGrowth').textContent = annual ? '$71' : '$89';
+      document.getElementById('pScale').textContent = annual ? '$159' : '$199';
+    }
+    function openDemoModal() { document.getElementById('demoModal').classList.remove('hidden'); }
+    function closeDemoModal() { document.getElementById('demoModal').classList.add('hidden'); }
+    function submitDemo(e) {
+      e.preventDefault();
+      const name = document.getElementById('dName').value.trim();
+      const box = document.getElementById('dSuccess');
+      box.textContent = `Thanks, ${name}! Interactive demo form verified — ready to connect to Calendly, HubSpot, or Zapier.`;
+      box.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workflow Automation ROI & Savings Calculator — Interactive B2B Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f8fafc; color: #0f172a; }
+    input[type="range"] { accent-color: #0284c7; }
+    .bar-fill { transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen py-6 sm:py-10 px-4">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <!-- Top Nav -->
+    <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+      <a href="./index.html" class="text-xs font-semibold text-slate-500 hover:text-sky-600">&larr; Back to Portfolio</a>
+      <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">Embeddable B2B ROI Widget</span>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm print-card">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-600">Interactive Business Case Builder</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Workflow Automation ROI Calculator</h1>
+          <p class="text-sm text-slate-500">Adjust your team metrics below to model annual labor savings, error reduction, and payback period in real time.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button onclick="copySummary()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700">Copy Summary</button>
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-xs font-bold text-white shadow-sm">Export PDF Report</button>
+        </div>
+      </div>
+      <div id="copyToast" class="hidden mt-3 text-xs font-bold text-emerald-600">Executive summary copied to clipboard!</div>
+    </header>
+
+    <!-- Main 2-Column Calculator -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Inputs -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5 print-card">
+        <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">1. Your Current Team Workflow</h2>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <label for="teamSize" class="text-slate-700">Team Members Handling Workflow</label>
+            <span id="teamSizeVal" class="text-sky-700 font-bold">8 people</span>
+          </div>
+          <input id="teamSize" type="range" min="1" max="50" value="8" oninput="calculate()" class="w-full cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <label for="hoursPerWeek" class="text-slate-700">Manual Hours / Person / Week</label>
+            <span id="hoursPerWeekVal" class="text-sky-700 font-bold">6.5 hrs</span>
+          </div>
+          <input id="hoursPerWeek" type="range" min="1" max="25" step="0.5" value="6.5" oninput="calculate()" class="w-full cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <label for="hourlyRate" class="text-slate-700">Fully Loaded Hourly Cost ($)</label>
+            <span id="hourlyRateVal" class="text-sky-700 font-bold">$48 / hr</span>
+          </div>
+          <input id="hourlyRate" type="range" min="15" max="150" step="1" value="48" oninput="calculate()" class="w-full cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <label for="automationGain" class="text-slate-700">Expected Time Saved via Automation</label>
+            <span id="automationGainVal" class="text-emerald-700 font-bold">65%</span>
+          </div>
+          <input id="automationGain" type="range" min="20" max="90" step="5" value="65" oninput="calculate()" class="w-full cursor-pointer" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+          <div>
+            <label for="setupCost" class="block text-xs font-semibold text-slate-600 mb-1">One-Time Setup ($)</label>
+            <input id="setupCost" type="number" min="0" step="250" value="3500" oninput="calculate()" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label for="monthlyCost" class="block text-xs font-semibold text-slate-600 mb-1">Monthly Tooling ($)</label>
+            <input id="monthlyCost" type="number" min="0" step="50" value="150" oninput="calculate()" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-sky-500" />
+          </div>
+        </div>
+
+        <div class="pt-1 flex flex-wrap gap-2 no-print">
+          <button onclick="applyPreset(4, 5, 38, 60, 1800, 50)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">Small Agency</button>
+          <button onclick="applyPreset(12, 8, 52, 70, 4500, 200)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">Mid-Market Ops</button>
+          <button onclick="applyPreset(25, 10, 65, 75, 9500, 450)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[11px] font-semibold text-slate-700">Enterprise Team</button>
+        </div>
+      </section>
+
+      <!-- Right Results Dashboard -->
+      <section class="lg:col-span-7 space-y-5">
+        <!-- Hero KPI Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
+            <div class="text-xs font-semibold text-sky-300">Net Year-1 Savings</div>
+            <div id="kpiNetSavings" class="text-3xl font-extrabold mt-1">$79,104</div>
+            <div id="kpiRoiPct" class="text-xs text-emerald-400 font-bold mt-1">1,493% First-Year ROI</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-card">
+            <div class="text-xs font-semibold text-slate-500">Hours Reclaimed / Year</div>
+            <div id="kpiHoursSaved" class="text-3xl font-extrabold text-slate-900 mt-1">1,758</div>
+            <div id="kpiFte" class="text-xs text-sky-600 font-bold mt-1">~0.88 Full-Time Equivalents</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm print-card">
+            <div class="text-xs font-semibold text-slate-500">Payback Period</div>
+            <div id="kpiPayback" class="text-3xl font-extrabold text-emerald-600 mt-1">0.5 mo</div>
+            <div class="text-xs text-slate-500 font-medium mt-1">To break even on setup</div>
+          </div>
+        </div>
+
+        <!-- Visual Comparison Chart -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 print-card">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">Annual Cost Comparison</h2>
+            <span class="text-xs font-semibold text-slate-400">52 Weeks / Year</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-700">Current Manual Workflow Cost</span>
+                <span id="barManualLabel" class="text-rose-600">$129,792 / yr</span>
+              </div>
+              <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+                <div id="barManual" class="bar-fill h-full bg-rose-500 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1">
+                <span class="text-slate-700">Post-Automation Cost (Residual Labor + Tooling)</span>
+                <span id="barAutoLabel" class="text-emerald-600">$50,688 / yr</span>
+              </div>
+              <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+                <div id="barAuto" class="bar-fill h-full bg-emerald-500 rounded-full" style="width: 39%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-100 text-xs">
+            <div class="bg-slate-50 rounded-xl p-3">
+              <div class="text-slate-500 font-medium">Monthly Gross Savings</div>
+              <div id="statMonthly" class="text-base font-extrabold text-slate-900 mt-0.5">$7,030</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-3">
+              <div class="text-slate-500 font-medium">Year-1 Investment</div>
+              <div id="statInvest" class="text-base font-extrabold text-slate-900 mt-0.5">$5,300</div>
+            </div>
+            <div class="bg-emerald-50 rounded-xl p-3 col-span-2 sm:col-span-1">
+              <div class="text-emerald-700 font-medium">3-Year Net Impact</div>
+              <div id="stat3Yr" class="text-base font-extrabold text-emerald-800 mt-0.5">$244,312</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Summary Box -->
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 space-y-2 print-card">
+          <div class="text-xs font-bold uppercase tracking-wide text-sky-800">Executive Takeaway</div>
+          <p id="execSentence" class="text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function fmtUSD(n) {
+      return '$' + Math.round(n).toLocaleString('en-US');
+    }
+
+    function applyPreset(team, hrs, rate, gain, setup, monthly) {
+      document.getElementById('teamSize').value = team;
+      document.getElementById('hoursPerWeek').value = hrs;
+      document.getElementById('hourlyRate').value = rate;
+      document.getElementById('automationGain').value = gain;
+      document.getElementById('setupCost').value = setup;
+      document.getElementById('monthlyCost').value = monthly;
+      calculate();
+    }
+
+    let lastSummary = '';
+
+    function calculate() {
+      const team = Number(document.getElementById('teamSize').value);
+      const hrs = Number(document.getElementById('hoursPerWeek').value);
+      const rate = Number(document.getElementById('hourlyRate').value);
+      const gain = Number(document.getElementById('automationGain').value);
+      const setup = Math.max(0, Number(document.getElementById('setupCost').value || 0));
+      const monthly = Math.max(0, Number(document.getElementById('monthlyCost').value || 0));
+
+      document.getElementById('teamSizeVal').textContent = team + (team === 1 ? ' person' : ' people');
+      document.getElementById('hoursPerWeekVal').textContent = hrs + ' hrs';
+      document.getElementById('hourlyRateVal').textContent = '$' + rate + ' / hr';
+      document.getElementById('automationGainVal').textContent = gain + '%';
+
+      const annualHoursCurrent = team * hrs * 52;
+      const annualCostCurrent = annualHoursCurrent * rate;
+      const hoursSaved = annualHoursCurrent * (gain / 100);
+      const grossAnnualSavings = hoursSaved * rate;
+      const year1Investment = setup + monthly * 12;
+      const netYear1 = grossAnnualSavings - year1Investment;
+      const postAutoCost = (annualCostCurrent - grossAnnualSavings) + year1Investment;
+      const roiPct = year1Investment > 0 ? Math.round((netYear1 / year1Investment) * 100) : 0;
+      const monthlyGross = grossAnnualSavings / 12;
+      const netMonthlyOngoing = monthlyGross - monthly;
+      const paybackMonths = netMonthlyOngoing > 0 ? (setup / netMonthlyOngoing) : 0;
+      const threeYearNet = (grossAnnualSavings * 3) - (setup + monthly * 36);
+      const fte = (hoursSaved / 2000).toFixed(2);
+
+      document.getElementById('kpiNetSavings').textContent = (netYear1 < 0 ? '-' : '') + fmtUSD(Math.abs(netYear1));
+      document.getElementById('kpiRoiPct').textContent = year1Investment > 0 ? roiPct.toLocaleString('en-US') + '% First-Year ROI' : 'Zero Upfront Investment';
+      document.getElementById('kpiHoursSaved').textContent = Math.round(hoursSaved).toLocaleString('en-US');
+      document.getElementById('kpiFte').textContent = '~' + fte + ' Full-Time Equivalents';
+      document.getElementById('kpiPayback').textContent = netMonthlyOngoing > 0 ? paybackMonths.toFixed(1) + ' mo' : 'N/A';
+
+      document.getElementById('barManualLabel').textContent = fmtUSD(annualCostCurrent) + ' / yr';
+      document.getElementById('barAutoLabel').textContent = fmtUSD(postAutoCost) + ' / yr';
+      const maxVal = Math.max(annualCostCurrent, postAutoCost, 1);
+      document.getElementById('barManual').style.width = Math.round((annualCostCurrent / maxVal) * 100) + '%';
+      document.getElementById('barAuto').style.width = Math.max(6, Math.round((postAutoCost / maxVal) * 100)) + '%';
+
+      document.getElementById('statMonthly').textContent = fmtUSD(monthlyGross);
+      document.getElementById('statInvest').textContent = fmtUSD(year1Investment);
+      document.getElementById('stat3Yr').textContent = (threeYearNet < 0 ? '-' : '') + fmtUSD(Math.abs(threeYearNet));
+
+      const sentence = `Automating ${gain}% of manual tasks across ${team} team member${team === 1 ? '' : 's'} reclaims ${Math.round(hoursSaved).toLocaleString('en-US')} hours per year (${fmtUSD(grossAnnualSavings)} in gross productivity). After factoring in ${fmtUSD(setup)} upfront setup and ${fmtUSD(monthly)}/mo tooling, your projected Year-1 net savings are ${fmtUSD(netYear1)} with a ${netMonthlyOngoing > 0 ? paybackMonths.toFixed(1) + '-month' : 'N/A'} payback window.`;
+      document.getElementById('execSentence').textContent = sentence;
+      lastSummary = `Workflow Automation ROI Summary\n• Team: ${team} people × ${hrs} hrs/wk @ $${rate}/hr\n• Hours Saved/Year: ${Math.round(hoursSaved).toLocaleString('en-US')} hrs\n• Year-1 Net Savings: ${fmtUSD(netYear1)} (${roiPct}% ROI)\n• Payback Period: ${paybackMonths.toFixed(1)} months\n• 3-Year Net Impact: ${fmtUSD(threeYearNet)}`;
+    }
+
+    function copySummary() {
+      navigator.clipboard.writeText(lastSummary).then(() => {
+        const el = document.getElementById('copyToast');
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 2200);
+      });
+    }
+
+    calculate();
+  </script>
+</body>
+</html>
