@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — ImportGuard for HubSpot</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 740px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #0f172a; background: #f8fafc; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px; }
+    h1 { margin-top: 0; font-size: 26px; }
+    h2 { font-size: 17px; margin-top: 24px; color: #1e293b; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .muted { color: #64748b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Privacy Policy — ImportGuard for HubSpot</h1>
+    <p class="muted">Last updated: December 25, 2026</p>
+
+    <h2>1. 100% Local Processing — Zero Developer Servers</h2>
+    <p>ImportGuard for HubSpot operates entirely inside your Chrome browser. CSV files you drop into the extension are parsed, validated, and cleaned locally in browser memory. We do not operate a backend server that receives, logs, or stores your CSV files or CRM records.</p>
+
+    <h2>2. Read-Only HubSpot API Access</h2>
+    <p>If you optionally provide a HubSpot Private App token to enable live dry-run checks, the token is stored locally using <code>chrome.storage.local</code> on your device and is transmitted <strong>exclusively</strong> to HubSpot's official REST API (<code>https://api.hubapi.com</code>) using read-only endpoints (schemas, owners, and batch/read lookups). ImportGuard never creates, modifies, or deletes HubSpot records.</p>
+
+    <h2>3. No Analytics, Ads, or Data Sharing</h2>
+    <p>ImportGuard does not include third-party analytics SDKs, advertising trackers, or telemetry. We never sell, rent, or transfer user data to third parties.</p>
+
+    <h2>4. Pro License Activation</h2>
+    <p>Optional Pro upgrades are processed via our Merchant of Record (LemonSqueezy). License activation stores only your license status locally in <code>chrome.storage.local</code>.</p>
+
+    <h2>5. Contact</h2>
+    <p>Questions or privacy requests? Email <a href="mailto:arielbiztools@gmail.com">arielbiztools@gmail.com</a>.</p>
+    <p class="muted">ImportGuard is an independent utility and is not affiliated with or endorsed by HubSpot, Inc.</p>
+  </div>
+</body>
+</html>
